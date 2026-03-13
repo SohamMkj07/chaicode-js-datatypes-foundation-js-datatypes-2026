@@ -52,21 +52,44 @@
  *   countVowels("Namaste")     // => 3
  */
 export function writePostcard(sender, receiver, message) {
-  // Your code here
+  if (
+    typeof sender !== "string" ||
+    sender.trim().length === 0 ||
+    typeof receiver !== "string" ||
+    receiver.trim().length === 0 ||
+    typeof message !== "string" ||
+    message.trim().length === 0
+  )
+    return "";
+  return `Priy ${receiver},\n\n${message}\n\nAapka/Aapki,\n${sender}`;
 }
 
 export function isValidPincode(code) {
-  // Your code here
+  if (typeof code !== "string" || code.startsWith("0")) return false;
+  const regex = /^\d+$/;
+  if (code.length === 6 && code.match(regex)) return true;
+  else return false;
 }
 
 export function formatPostcardField(label, value, width) {
-  // Your code here
+  if (typeof label !== "string" || typeof value !== "string") return "";
+
+  const fieldWidth = typeof width === "number" ? width : 12;
+
+  return label.padEnd(fieldWidth) + ": " + value;
 }
 
 export function isFromState(address, stateCode) {
-  // Your code here
+  if (typeof address !== "string" || typeof stateCode !== "string")
+    return false;
+
+  return address.endsWith(stateCode);
 }
 
 export function countVowels(message) {
-  // Your code here
+  if (typeof message !== "string") return 0;
+
+  const vowels = message.match(/[aeiouAEIOU]/g);
+
+  return vowels ? vowels.length : 0;
 }
